@@ -1,0 +1,20 @@
+{
+  "name": "quran-app-qaloon",
+  "version": "1.0.0",
+  "description": "تطبيق القرآن برواية قالون - المشروع الكامل",
+  "scripts": {
+    "install:all": "npm install --prefix mobile && npm install --prefix backend",
+    "install:mobile": "npm install --prefix mobile",
+    "install:backend": "npm install --prefix backend",
+    "start:backend": "npm run dev --prefix backend",
+    "start:mobile": "npm start --prefix mobile",
+    "start": "concurrently \"npm run start:backend\" \"npm run start:mobile\"",
+    "setup": "node scripts/setup-database.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

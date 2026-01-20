@@ -1,0 +1,132 @@
+Folder PATH listing for volume Acer
+Volume serial number is 723F-102D
+C:.
+|   .gitignore
+|   LICENSE
+|   README.md
+|   SETUP.md
+|   structure.txt
+|   
++---.github
+|   \---workflows
++---ai-service
+|   |   requirements.txt
+|   |   
+|   \---src
+|       +---api
+|       +---models
+|       \---processing
++---backend
+|   |   package.json
+|   |   server.js
+|   |   
+|   +---config
+|   |       env.example
+|   |       
+|   \---src
+|       +---controllers
+|       |       audioController.js
+|       |       progressController.js
+|       |       quranController.js
+|       |       
+|       +---middleware
+|       +---models
+|       +---routes
+|       |       audio.routes.js
+|       |       progress.routes.js
+|       |       quran.routes.js
+|       |       
+|       +---services
+|       |       audioService.js
+|       |       progressService.js
+|       |       quranService.js
+|       |       
+|       \---utils
++---data
+|   +---audio
+|   |   +---ayahs
+|   |   +---full-surahs
+|   |   \---metadata
+|   +---metadata
+|   |       qaloon-info.json
+|   |       surahs.json
+|   |       
+|   +---quran-text
+|   |   +---arabic
+|   |   +---qaloon-specific
+|   |   \---tajweed
+|   +---tafsir
+|   |   +---al-jalalayn
+|   |   \---ibn-kathir
+|   \---translations
+|       +---english
+|       +---french
+|       \---urdu
++---docs
+|       api-docs.md
+|       qaloon-info.md
+|       requirements.md
+|       
++---mobile
+|   |   App.js
+|   |   app.json
+|   |   index.js
+|   |   package.json
+|   |   
+|   +---config
+|   +---data
+|   |   \---migrations
+|   \---src
+|       +---assets
+|       |   +---fonts
+|       |   +---icons
+|       |   +---images
+|       |   \---sounds
+|       +---components
+|       |   +---audio
+|       |   +---common
+|       |   +---progress
+|       |   \---quran
+|       +---config
+|       |       theme.js
+|       |       
+|       +---context
+|       +---hooks
+|       +---navigation
+|       |       AppNavigator.js
+|       |       
+|       +---screens
+|       |       HomeScreen.js
+|       |       ProgressScreen.js
+|       |       RecitationScreen.js
+|       |       SettingsScreen.js
+|       |       SurahListScreen.js
+|       |       SurahScreen.js
+|       |       
+|       +---services
+|       |       audioService.js
+|       |       quranService.js
+|       |       
+|       +---store
+|       |   |   store.js
+|       |   |   
+|       |   \---slices
+|       |           audioSlice.js
+|       |           progressSlice.js
+|       |           quranSlice.js
+|       |           
+|       \---utils
+|               constants.js
+|               helpers.js
+|               
++---scripts
+|       setup-database.js
+|       
+\---tests
+    +---ai-service
+    +---backend
+    |   +---integration
+    |   \---unit
+    \---mobile
+        +---integration
+        \---unit
