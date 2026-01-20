@@ -1,84 +1,67 @@
-# 🚀 البدء السريع
+# 🚀 البدء السريع - تشغيل التطبيق على الهاتف
 
-## الطريقة السريعة (Windows)
+## ⚡ 3 خطوات فقط!
 
-### 1. تثبيت التبعيات
+### 1️⃣ تكوين IP (مرة واحدة فقط)
+
+احصل على IP الكمبيوتر:
 ```bash
-# افتح PowerShell في مجلد المشروع
-cd quran-app-qaloon
+# Windows
+ipconfig
 
-# شغّل سكربت الإعداد
-.\scripts\setup-project.bat
+# Mac/Linux  
+ifconfig | grep "inet "
 ```
 
-أو يدوياً:
-```bash
-# تثبيت تبعيات التطبيق
-cd mobile
-npm install
-
-# تثبيت تبعيات الخادم
-cd ..\backend
-npm install
+افتح: `mobile/src/config/api.js`  
+غيّر السطر 29:
+```javascript
+return 'http://YOUR_IP_HERE:3000';  // مثال: 192.168.1.150
 ```
 
-### 2. إعداد ملف البيئة
+### 2️⃣ تشغيل Backend
+
 ```bash
-cd backend
-copy config\env.example .env
-```
-
-### 3. تشغيل المشروع
-
-**الطريقة الأولى: استخدام السكربتات**
-```bash
-# Terminal 1 - الخادم
-.\scripts\start-backend.bat
-
-# Terminal 2 - التطبيق
-.\scripts\start-mobile.bat
-```
-
-**الطريقة الثانية: الأوامر المباشرة**
-```bash
-# Terminal 1 - الخادم
-cd backend
+cd quran-app-qaloon/backend
 npm run dev
+```
 
-# Terminal 2 - التطبيق
-cd mobile
+✅ يجب أن ترى: `الخادم يعمل على المنفذ 3000`
+
+### 3️⃣ تشغيل التطبيق
+
+في نافذة جديدة:
+```bash
+cd quran-app-qaloon/mobile
 npm start
 ```
 
-## ✅ التحقق من التشغيل
+### 📱 على الهاتف
 
-1. **الخادم**: افتح `http://localhost:3000` في المتصفح
-2. **API**: افتح `http://localhost:3000/api/quran/surahs`
-3. **التطبيق**: امسح QR Code في Terminal أو افتح المحاكي
+1. ثبّت [Expo Go](https://expo.dev/go)
+2. تأكد من نفس WiFi
+3. امسح QR Code في Terminal
 
-## 📝 ملاحظات
+---
 
-- تأكد من تثبيت Node.js 18+
-- افتح Terminal منفصل لكل جزء
-- الخادم يجب أن يعمل قبل التطبيق
+## ✨ الميزات الجاهزة
 
-## 🆘 مشاكل شائعة
+- ✅ تصفح 30 سورة
+- ✅ قراءة الآيات مع تنسيق جميل
+- ✅ واجهة عربية كاملة مع RTL
+- ✅ تصميم متجاوب للهواتف
+- ✅ معالجة الأخطاء والتحميل
+- ✅ Pull to Refresh
+- ⏳ التسميع (واجهة جاهزة)
+- ⏳ تتبع التقدم (واجهة جاهزة)
 
-**المنفذ 3000 مستخدم:**
-```bash
-# غيّر المنفذ في backend/.env
-PORT=3001
-```
+## 🆘 مشكلة؟
 
-**npm install فشل:**
-```bash
-# حذف وإعادة التثبيت
-rm -rf node_modules package-lock.json
-npm install
-```
+- راجع: `MOBILE-SETUP-GUIDE.md`
+- تأكد من IP صحيح
+- تحقق من Backend يعمل
+- نفس شبكة WiFi
 
-**React Native لا يعمل:**
-```bash
-cd mobile
-npm start -- --reset-cache
-```
+---
+
+**🎉 استمتع بالتطبيق!**
