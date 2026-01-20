@@ -1,12 +1,11 @@
 import axios from 'axios';
-
-const API_BASE_URL = 'http://localhost:3000/api';
+import { API_ENDPOINTS } from '../config/api';
 
 export const quranService = {
   // الحصول على قائمة السور
   getSurahs: async () => {
     try {
-      const response = await axios.get(`${API_BASE_URL}/quran/surahs`);
+      const response = await axios.get(API_ENDPOINTS.SURAHS);
       return response.data;
     } catch (error) {
       console.error('Error fetching surahs:', error);
@@ -17,7 +16,7 @@ export const quranService = {
   // الحصول على سورة محددة
   getSurah: async (surahNumber) => {
     try {
-      const response = await axios.get(`${API_BASE_URL}/quran/surahs/${surahNumber}`);
+      const response = await axios.get(API_ENDPOINTS.SURAH(surahNumber));
       return response.data;
     } catch (error) {
       console.error('Error fetching surah:', error);
@@ -28,7 +27,7 @@ export const quranService = {
   // البحث في القرآن
   search: async (query) => {
     try {
-      const response = await axios.get(`${API_BASE_URL}/quran/search`, {
+      const response = await axios.get(API_ENDPOINTS.SEARCH, {
         params: { q: query },
       });
       return response.data;
